@@ -1,5 +1,5 @@
 export const DISCLAIMER =
-  "Website ini untuk membantu kamu memahami pengalaman dan pilihan dukungan, bukan untuk mendiagnosis kondisi psikologis.";
+  "Website ini merupakan edukasi awal, bukan pengganti bantuan profesional. Isinya tidak untuk mendiagnosis kondisi psikologis.";
 
 export const SITE_NAME = "PsySeek";
 
@@ -147,6 +147,39 @@ export const impacts: { title: string; content: string[] }[] = [
       "Lebih mudah mengalami konflik",
       "Risiko gangguan kesehatan mental",
     ],
+  },
+];
+
+export const copingTips: { title: string; desc: string; tone: Tone }[] = [
+  {
+    title: "Menyusun prioritas",
+    desc: "Membuat daftar tugas dan menentukan mana yang perlu diselesaikan terlebih dahulu.",
+    tone: "lavender",
+  },
+  {
+    title: "Mengatur waktu istirahat",
+    desc: "Memberikan jeda di antara kegiatan belajar agar tidak terus-menerus merasa terbebani.",
+    tone: "butter",
+  },
+  {
+    title: "Melakukan relaksasi",
+    desc: "Mencoba latihan pernapasan sederhana atau peregangan ketika merasa tegang.",
+    tone: "mint",
+  },
+  {
+    title: "Mengenali dan menerima emosi",
+    desc: "Memahami perasaan yang muncul tanpa langsung menyalahkan diri sendiri.",
+    tone: "pink",
+  },
+  {
+    title: "Berbagi cerita",
+    desc: "Menceritakan kesulitan kepada teman atau orang yang dipercaya.",
+    tone: "periwinkle",
+  },
+  {
+    title: "Mencari bantuan profesional",
+    desc: "Mempertimbangkan bantuan psikolog atau konselor ketika stres terasa sulit dikelola.",
+    tone: "lavender",
   },
 ];
 
@@ -628,5 +661,130 @@ export const services: Service[] = [
     badge: "Layanan online",
     tone: "butter",
     image: "illustrations/halo-jiwa.webp",
+  },
+];
+
+/* ---------- Panduan penggunaan ---------- */
+
+export const usageGuide: { title: string; desc: string; parts?: boolean }[] = [
+  {
+    title: "Mulai dari halaman Beranda.",
+    desc: "Baca pengantar untuk mengetahui tujuan dan materi yang tersedia dalam website.",
+  },
+  {
+    title: "Jelajahi materi.",
+    desc: "Pilih bagian yang ingin dipelajari melalui menu navigasi atau tombol Mulai. Silakan membaca materi secara berurutan.",
+  },
+  {
+    title: "Pelajari setiap bagian.",
+    desc: "Website menyediakan lima bagian materi, yaitu:",
+    parts: true,
+  },
+  {
+    title: "Ikuti aktivitas yang tersedia.",
+    desc: "Pada beberapa bagian, kamu dapat melakukan refleksi singkat, mengikuti kuis mitos atau fakta, serta membaca contoh percakapan untuk membantu memahami materi.",
+  },
+  {
+    title: "Temukan pilihan layanan.",
+    desc: "Pada bagian Langkah & Layanan, kamu dapat mempelajari langkah-langkah mencari bantuan profesional dan melihat daftar layanan psikologi yang tersedia di Makassar maupun secara daring.",
+  },
+  {
+    title: "Gunakan informasi sesuai kebutuhan.",
+    desc: "Kamu dapat kembali ke bagian tertentu untuk membaca ulang materi yang dirasa relevan.",
+  },
+];
+
+/* ---------- Referensi ---------- */
+
+export type Reference = {
+  authors: string;
+  year: string;
+  title: string;
+  source: string;
+  doi?: string;
+  cover: string;
+};
+
+export const references: Reference[] = [
+  {
+    authors: "Lazarus, R. S., & Folkman, S.",
+    year: "1984",
+    title: "Stress, appraisal, and coping",
+    source: "Springer.",
+    cover: "stress-appraisal-and-coping",
+  },
+  {
+    authors: "Li, C.",
+    year: "2026",
+    title:
+      "Facilitators of professional psychological help-seeking among university students: A narrative review from an individual-environment dual-dimensional perspective",
+    source: "Frontiers in Psychology, 17, 1917476.",
+    doi: "10.3389/fpsyg.2026.1917476",
+    cover: "li-facilitators",
+  },
+  {
+    authors: "Lui, J. C., Sagar-Ouriaghli, I., & Brown, J. S. L.",
+    year: "2024",
+    title:
+      "Barriers and facilitators to help-seeking for common mental disorders among university students: A systematic review",
+    source: "Journal of American College Health, 72(8), 2605–2613.",
+    doi: "10.1080/07448481.2022.2119859",
+    cover: "lui-barriers",
+  },
+  {
+    authors:
+      "Mariscal-Garcia, F. J., García-Arellano, S., Román-Fernández, I. V., Pineda-Sánchez, J. E., & Juárez-Rodríguez, P.",
+    year: "2026",
+    title:
+      "Mechanisms and contingencies of stress in university students: A systematic scoping review of stress mediators and moderators",
+    source: "Behavioral Sciences, 16(2), 235.",
+    doi: "10.3390/bs16020235",
+    cover: "mariscal-mechanism",
+  },
+  {
+    authors: "Nurdiyanto, F., Wodong, G. M. A., & Wulandari, R. M.",
+    year: "2021",
+    title:
+      "Attitudes toward seeking professional psychological help: Adaptation and evaluation of ATSPPH-SF using the Rasch Model",
+    source: "Jurnal Psikologi, 48(3), 256–274.",
+    doi: "10.22146/jpsi.65541",
+    cover: "nurdiyanto-attitudes",
+  },
+  {
+    authors: "Nurdiyanto, F., Wodong, G. M. A., & Wulandari, R.",
+    year: "2023",
+    title: "Analysis on the attitude towards seeking professional psychological help",
+    source: "Unnes Journal of Public Health, 12(1), 38–45.",
+    doi: "10.15294/ujph.v12i1.51157",
+    cover: "nurdiyanto-analysis",
+  },
+  {
+    authors: "Vicary, E., Kapadia, D., Bee, P., Bennion, M., & Brooks, H.",
+    year: "2025",
+    title:
+      "The impact of social support on university students living with mental illness: A systematic review and narrative synthesis",
+    source: "Journal of Mental Health, 34(4), 463–475.",
+    doi: "10.1080/09638237.2024.2408237",
+    cover: "vicary-impact",
+  },
+  {
+    authors:
+      "Wan Omar, W. N., Atarhim, M. A., Zakaria, R., Mansor, N. I., Hussein, S. Z., & Abdul Khaiyom, J. H.",
+    year: "2026",
+    title:
+      "Academic stress and mental well-being among undergraduate students: A scoping review",
+    source: "Healthcare, 14(22), 3860.",
+    doi: "10.3390/healthcare14223860",
+    cover: "wan-academic",
+  },
+  {
+    authors:
+      "Zhao, R., Amanvermez, Y., Pei, J., Castro-Ramirez, F., Rapsey, F., Garcia, C., Ebert, D. D., Haro, J. M., Fodor, L. A., David, O. A., Rankin, O., Chua, S. N., Martínez, V., Bruffaerts, R., Kessler, R. C., & Cuijpers, P.",
+    year: "2025",
+    title:
+      "Research review: Help-seeking intentions, behaviors, and barriers in college students: A systematic review and meta-analysis",
+    source: "Journal of Child Psychology and Psychiatry, 66(10), 1593–1605.",
+    doi: "10.1111/jcpp.14145",
+    cover: "zhao-research",
   },
 ];

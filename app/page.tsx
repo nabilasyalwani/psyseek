@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { chapters, DISCLAIMER, TAGLINE } from "@/lib/content";
+import { chapters, TAGLINE } from "@/lib/content";
 import { Container, SpinningBadge } from "@/components/Shared";
 import { ScrollLink } from "@/components/ScrollLink";
-import { LuArrowRight, LuHeart, LuInfo, LuMessageCircle } from "react-icons/lu";
+import { LuArrowRight, LuHeart, LuMessageCircle } from "react-icons/lu";
 import { PiSparkleFill } from "react-icons/pi";
 import {
   Overwhelmed,
@@ -134,18 +134,6 @@ export default function Home() {
           </div>
         </Container>
       </section>
-
-      <div className="border-t-[1.5px] border-ink bg-white">
-        <Container className="flex items-center justify-center gap-3 py-4">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg border-[1.5px] border-ink bg-periwinkle">
-            <LuInfo size={16} />
-          </span>
-          <p className="text-xs text-muted sm:text-sm">
-            <strong className="text-ink">Informasi penting.</strong>{" "}
-            {DISCLAIMER}
-          </p>
-        </Container>
-      </div>
 
       <div
         className="overflow-hidden border-y-[1.5px] border-ink bg-ink py-5 text-white"

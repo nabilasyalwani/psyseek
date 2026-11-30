@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import DisclaimerBar from "@/components/DisclaimerBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import References from "@/components/References";
+import UsageGuide from "@/components/UsageGuide";
 import { SITE_DESC } from "@/lib/content";
 import "./globals.css";
 
@@ -38,12 +41,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Lewati ke konten
         </a>
+        <DisclaimerBar />
         <Header />
-        {/* Clipping here, not on <body>: body overflow is handed to the viewport, which iOS Safari ignores when deciding how far the page can be zoomed out. */}
         <main id="konten" className="flex-1 overflow-x-clip">
           {children}
         </main>
+        <References />
         <Footer />
+        <UsageGuide />
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ChapterBadge,
   Container,
@@ -15,13 +16,32 @@ import {
 import CauseTabs from "@/components/stres/CauseTabs";
 import Reflection from "@/components/stres/Reflection";
 import BurdenGame from "@/components/stres/BurdenGame";
-import { impacts } from "@/lib/content";
+import { copingTips, impacts } from "@/lib/content";
+import {
+  LuCoffee,
+  LuHeartHandshake,
+  LuArrowRight,
+  LuListOrdered,
+  LuMessagesSquare,
+  LuStethoscope,
+  LuWind,
+} from "react-icons/lu";
 
 export const metadata: Metadata = { title: "Mengenali Stres Akademik" };
+
+const tipIcons = [
+  LuListOrdered,
+  LuCoffee,
+  LuWind,
+  LuHeartHandshake,
+  LuMessagesSquare,
+  LuStethoscope,
+];
 
 const jumps = [
   { href: "#penyebab", label: "Penyebab" },
   { href: "#dampak", label: "Dampak" },
+  { href: "#yang-bisa-dilakukan", label: "Yang bisa dilakukan" },
   { href: "#refleksi", label: "Refleksi diri", dark: true },
 ];
 
@@ -153,6 +173,64 @@ export default function StresAkademik() {
               <RainCloud className="absolute -right-4 -bottom-4 w-[80%] hidden sm:block sm:max-w-60 md:hidden lg:block lg:max-w-46 xl:max-w-60" />
             </article>
           </div>
+        </Container>
+      </section>
+
+      {/* Yang bisa dilakukan */}
+      <section
+        id="yang-bisa-dilakukan"
+        className="scroll-mt-10 border-b-[1.5px] border-ink bg-white py-20"
+      >
+        <Container>
+          <SectionHead
+            eyebrow="Langkah kecil yang bisa dicoba"
+            title="Saat kuliah terasa berat, apa yang bisa dilakukan?"
+            aside="Lakukan hal yang paling mungkin kamu lakukan hari ini."
+          />
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {copingTips.map((t, i) => {
+              const Icon = tipIcons[i];
+              const last = i === copingTips.length - 1;
+              return (
+                <li
+                  key={t.title}
+                  className={`brutal lift reveal relative flex flex-col rounded-3xl p-6 ${
+                    last
+                      ? "bg-ink text-white shadow-[6px_6px_0_var(--color-orange)]!"
+                      : `tone-${t.tone}`
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="grid size-11 place-items-center rounded-xl border-[1.5px] border-ink bg-white text-ink">
+                      <Icon size={18} />
+                    </span>
+                    <span
+                      className={`font-display text-3xl font-extrabold ${last ? "text-white/30" : "text-white/80"}`}
+                      aria-hidden
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-xl leading-tight font-extrabold">
+                    {t.title}
+                  </h3>
+                  <p
+                    className={`mt-2 text-sm ${last ? "text-white/75" : "text-muted"}`}
+                  >
+                    {t.desc}
+                  </p>
+                  {last && (
+                    <Link
+                      href="/langkah-layanan#layanan"
+                      className="btn btn-orange mt-5 self-start py-2! text-xs!"
+                    >
+                      Lihat layanan psikologi <LuArrowRight />
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </Container>
       </section>
 

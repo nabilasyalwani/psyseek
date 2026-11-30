@@ -39,6 +39,15 @@ const sources = {
   "psyseek-ver": "psyseek-ver.png",
   "halo-jiwa": "halo-jiwa.png",
   intelektualita: "intelektualita.png",
+  "li-facilitators": "li-facilitators.png",
+  "lui-barriers": "lui-barriers.png",
+  "mariscal-mechanism": "mariscal-mechanism.png",
+  "nurdiyanto-analysis": "nurdiyanto-analysis.png",
+  "nurdiyanto-attitudes": "nurdiyanto-attitudes.png",
+  "stress-appraisal-and-coping": "stress-appraisal-and-coping.jpg",
+  "vicary-impact": "vicary-impact.png",
+  "wan-academic": "wan-academic.png",
+  "zhao-research": "zhao-research.png",
 };
 
 const SIZE = 1000;

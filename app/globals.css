@@ -45,6 +45,17 @@
     outline-offset: 3px;
   }
 
+  /* Tailwind v4 resets buttons to the default arrow; give everything clickable a pointer. */
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary,
+  label:has(input:not(:disabled)),
+  select {
+    cursor: pointer;
+  }
+
   h1,
   h2,
   h3,
@@ -415,5 +426,26 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Usage guide drawer ---------- */
+
+@layer components {
+  @keyframes drawer-in {
+    from {
+      translate: 100% 0;
+    }
+  }
+  .guide-drawer[open] {
+    animation: drawer-in 0.4s var(--ease-spring);
+  }
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .guide-drawer[open]::backdrop {
+    animation: backdrop-in 0.3s ease both;
   }
 }
