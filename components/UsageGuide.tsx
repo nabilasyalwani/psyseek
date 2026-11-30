@@ -28,7 +28,7 @@ export default function UsageGuide() {
         className="guide-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(28rem,100%)] max-w-none overflow-y-auto border-l-[1.5px] border-ink bg-cream p-0 text-ink backdrop:bg-ink/50"
       >
         <div className="flex min-h-full flex-col">
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-[1.5px] border-ink bg-butter px-6 py-4">
+          <div className="sticky top-0 z-12 flex items-center justify-between gap-4 border-b-[1.5px] border-ink bg-butter px-6 py-4">
             <div className="flex items-center gap-3">
               <span className="grid size-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white">
                 <LuCompass size={18} />
@@ -54,7 +54,7 @@ export default function UsageGuide() {
 
           <ol className="relative grid gap-5 px-6 py-6">
             <span
-              className="absolute top-8 bottom-8 left-[41px] border-l-2 border-dashed border-ink/30"
+              className="absolute top-8 bottom-8 left-10.25 border-l-2 border-dashed border-ink/30"
               aria-hidden
             />
             {usageGuide.map((g, i) => (
