@@ -686,7 +686,7 @@ export const usageGuide: { title: string; desc: string; parts?: boolean }[] = [
   },
   {
     title: "Temukan pilihan layanan.",
-    desc: "Pada bagian Langkah & Layanan, kamu dapat mempelajari langkah-langkah mencari bantuan profesional dan melihat daftar layanan psikologi yang tersedia di Makassar maupun secara daring.",
+    desc: "Pada bagian Langkah & Layanan, kamu dapat mempelajari langkah-langkah mencari bantuan profesional dan melihat daftar layanan psikologi yang tersedia di Makassar maupun secara daring. Selain itu, kamu juga bisa mengirimkan pertanyaan jika ada hal yang ingin diketahui lebih lanjut.",
   },
   {
     title: "Gunakan informasi sesuai kebutuhan.",
@@ -753,7 +753,8 @@ export const references: Reference[] = [
   {
     authors: "Nurdiyanto, F., Wodong, G. M. A., & Wulandari, R.",
     year: "2023",
-    title: "Analysis on the attitude towards seeking professional psychological help",
+    title:
+      "Analysis on the attitude towards seeking professional psychological help",
     source: "Unnes Journal of Public Health, 12(1), 38–45.",
     doi: "10.15294/ujph.v12i1.51157",
     cover: "nurdiyanto-analysis",
