@@ -37,11 +37,29 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = SHEET_NAME ? ss.getSheetByName(SHEET_NAME) : ss.getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
-    sheet.appendRow([new Date(), text(nama), text(kontak), text(pertanyaan)]);
+    const wa = waNumber(kontak);
+    sheet.appendRow([new Date(), text(nama), "", text(pertanyaan)]);
+    // Clickable wa.me link (rich text, not a formula, so nothing from the visitor is evaluated).
+    sheet
+      .getRange(sheet.getLastRow(), 3)
+      .setRichTextValue(
+        SpreadsheetApp.newRichTextValue()
+          .setText("wa.me/" + wa)
+          .setLinkUrl("https://wa.me/" + wa)
+          .build(),
+      );
   } finally {
     lock.releaseLock();
   }
   return json({ ok: true });
+}
+
+// wa.me needs digits only, with country code: "0812-3456 7890" / "+62 812..." / "812..." -> "628123456789".
+function waNumber(raw) {
+  let digits = raw.replace(/\D/g, "");
+  if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+  else if (digits.startsWith("8")) digits = "62" + digits;
+  return digits;
 }
 
 function clean(value, max) {

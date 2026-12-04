@@ -117,13 +117,12 @@ export default function QuestionForm() {
         />
       </label>
 
-      {/* Honeypot: hidden from people, bots tend to fill it in. */}
       <input
         name="website"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden
-        className="absolute -left-[9999px] size-px opacity-0"
+        className="absolute left-[-9999px] size-px opacity-0"
       />
 
       <label className="flex items-start gap-3 text-xs text-muted">
