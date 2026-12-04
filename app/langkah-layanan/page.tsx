@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { steps } from "@/lib/content";
 import { ChapterBadge, Container } from "@/components/Shared";
-import { LuArrowDown, LuInfo } from "react-icons/lu";
+import { LuArrowDown, LuInfo, LuMessageCircleQuestion } from "react-icons/lu";
 import { FriendsArch, GroupHug, Meditate } from "@/components/Illustrations";
 import ServiceCarousel from "@/components/layanan/ServiceCarousel";
+import QuestionForm from "@/components/layanan/QuestionForm";
 
 export const metadata: Metadata = {
   title: "Mencari Bantuan Itu Bisa Dilakukan",
@@ -158,6 +159,34 @@ export default function LangkahLayanan() {
           </div>
         </Container>
         <ServiceCarousel />
+      </section>
+
+      {/* Ask a question */}
+      <section
+        id="tanya"
+        className="scroll-mt-16 border-b-[1.5px] border-ink bg-butter/40 py-20"
+      >
+        <Container className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <span className="grid size-14 place-items-center rounded-2xl border-[1.5px] border-ink bg-white shadow-[4px_4px_0_var(--color-ink)]">
+              <LuMessageCircleQuestion size={26} />
+            </span>
+            <p className="eyebrow mt-6">Tanya kami</p>
+            <h2 className="mt-3 text-3xl leading-[1.05] font-extrabold sm:text-4xl">
+              Masih bingung? Kirim pertanyaanmu.
+            </h2>
+            <p className="mt-4 text-muted">
+              Kamu bisa tanya apa saja tentang stres akademik, cara mencari
+              bantuan, atau layanan yang cocok buatmu. Nanti kami hubungi lewat
+              nomor yang kamu cantumkan.
+            </p>
+            <p className="mt-6 flex gap-2 rounded-2xl border-[1.5px] border-dashed border-ink/50 bg-white/60 p-4 text-xs text-muted">
+              <LuInfo size={16} className="shrink-0 text-red-deep" />
+              Form ini bukan layanan darurat dan balasannya butuh waktu.
+            </p>
+          </div>
+          <QuestionForm />
+        </Container>
       </section>
 
       {/* Closing CTA */}
