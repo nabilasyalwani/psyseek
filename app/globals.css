@@ -45,7 +45,6 @@
     outline-offset: 3px;
   }
 
-  /* Tailwind v4 resets buttons to the default arrow; give everything clickable a pointer. */
   a[href],
   button:not(:disabled),
   [role="button"],
@@ -434,7 +433,7 @@
 @layer components {
   @keyframes drawer-in {
     from {
-      translate: 100% 0;
+      translate: -100% 0;
     }
   }
   .guide-drawer[open] {

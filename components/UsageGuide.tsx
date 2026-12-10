@@ -15,19 +15,24 @@ export default function UsageGuide() {
         type="button"
         onClick={() => dialog.current?.showModal()}
         aria-haspopup="dialog"
-        className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 flex-col items-center gap-2 rounded-l-2xl border-[1.5px] border-r-0 border-ink bg-butter px-2 py-3 text-xs font-bold shadow-[-3px_3px_0_var(--color-ink)] transition-[padding] duration-300 ease-spring hover:pr-3.5 sm:py-4"
+        aria-modal="true"
+        className="fixed top-1/2 left-0 z-40 flex -translate-y-1/2 flex-col items-center gap-2 rounded-r-2xl border-[1.5px] border-l-0 border-ink bg-amber-400 px-2 py-3 font-bold shadow-[1px_2px_0_1px_var(--color-ink)] transition-[padding] duration-300 ease-spring hover:pr-3.5 sm:py-4"
       >
-        <LuCompass size={16} aria-hidden />
-        <span className="[writing-mode:vertical-rl] rotate-180">Panduan</span>
+        <LuCompass className="nudge" size={20} aria-hidden />
+        <span className="[writing-mode:vertical-rl] rotate-180 text-sm">
+          Panduan
+        </span>
       </button>
 
       <dialog
         ref={dialog}
+        dir="rtl"
         aria-labelledby="panduan-title"
+        aria-modal="true"
         onClick={(e) => e.target === e.currentTarget && close()}
-        className="guide-drawer fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(28rem,100%)] max-w-none overflow-y-auto border-l-[1.5px] border-ink bg-cream p-0 text-ink backdrop:bg-ink/50"
+        className="guide-drawer fixed inset-y-0 left-0 right-auto m-0 h-dvh max-h-none w-[min(28rem,100%)] max-w-none overflow-y-auto border-l-[1.5px] border-ink bg-cream p-0 text-ink backdrop:bg-ink/50"
       >
-        <div className="flex min-h-full flex-col">
+        <div dir="ltr" className="flex min-h-full flex-col">
           <div className="sticky top-0 z-12 flex items-center justify-between gap-4 border-b-[1.5px] border-ink bg-butter px-6 py-4">
             <div className="flex items-center gap-3">
               <span className="grid size-9 place-items-center rounded-xl border-[1.5px] border-ink bg-white">
