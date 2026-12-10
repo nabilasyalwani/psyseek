@@ -80,7 +80,7 @@ export default function QuestionForm() {
             required
             maxLength={80}
             autoComplete="name"
-            placeholder="Nama atau nama panggilan"
+            placeholder="Nama lengkap atau nama panggilan"
             className={field}
           />
         </label>
