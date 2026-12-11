@@ -1,27 +1,112 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuArrowRight, LuCompass, LuX } from "react-icons/lu";
-import { chapters, usageGuide } from "@/lib/content";
+import { chapters, USAGE_GUIDE, usageGuide } from "@/lib/content";
+import { Container } from "./Shared";
+
+type DockPosition = "side" | "bottom";
 
 export default function UsageGuide() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [dockPosition, setDockPosition] = useState<DockPosition>("side");
+  const [dragY, setDragY] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const drag = useRef({ startY: 0, active: false, moved: false });
   const close = () => dialog.current?.close();
+  const open = () => dialog.current?.showModal();
+
+  const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { startY: e.clientY, active: true, moved: false };
+  };
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const currentDrag = drag.current;
+      if (!currentDrag.active) return;
+
+      if (!currentDrag.moved) {
+        if (Math.abs(e.clientY - currentDrag.startY) < 6) return;
+        currentDrag.moved = true;
+        setIsDragging(true);
+      }
+
+      setDragY(Math.max(24, Math.min(window.innerHeight - 24, e.clientY)));
+    };
+
+    const onUp = (e: PointerEvent) => {
+      const currentDrag = drag.current;
+      if (!currentDrag.active) return;
+      currentDrag.active = false;
+
+      if (currentDrag.moved) {
+        const verticalPosition = e.clientY / window.innerHeight;
+        setDockPosition(verticalPosition > 0.75 ? "bottom" : "side");
+        setDragY(null);
+        setIsDragging(false);
+        window.setTimeout(() => {
+          currentDrag.moved = false;
+        }, 0);
+      }
+    };
+
+    const onCancel = () => {
+      drag.current.active = false;
+      drag.current.moved = false;
+      setDragY(null);
+      setIsDragging(false);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onCancel);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onCancel);
+    };
+  }, []);
+
+  const onClickCapture = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!drag.current.moved) return;
+    e.preventDefault();
+    e.stopPropagation();
+    drag.current.moved = false;
+  };
+
+  const positionClass =
+    dragY !== null
+      ? "fixed left-0 z-40 -translate-y-1/2"
+      : dockPosition === "side"
+        ? "fixed top-1/2 left-0 z-40 -translate-y-1/2"
+        : "fixed bottom-5 left-5 z-40";
+  const buttonClass =
+    dockPosition === "side"
+      ? "flex flex-col items-center gap-2 rounded-r-2xl border-[1.5px] border-l-0 border-ink bg-amber-400 px-2 py-3 font-bold shadow-[1px_2px_0_1px_var(--color-ink)] transition-transform duration-300 sm:py-4"
+      : "grid size-12 place-items-center rounded-full border-[1.5px] border-ink bg-amber-400 text-ink shadow-[1px_1px_0_var(--color-ink)] transition-transform duration-300";
 
   return (
     <>
       <button
         type="button"
-        onClick={() => dialog.current?.showModal()}
+        onPointerDown={onPointerDown}
+        onClickCapture={onClickCapture}
+        onClick={open}
+        onDragStart={(e) => e.preventDefault()}
+        aria-label={dockPosition === "side" ? undefined : "Buka panduan"}
         aria-haspopup="dialog"
-        aria-modal="true"
-        className="fixed top-1/2 left-0 z-40 flex -translate-y-1/2 flex-col items-center gap-2 rounded-r-2xl border-[1.5px] border-l-0 border-ink bg-amber-400 px-2 py-3 font-bold shadow-[1px_2px_0_1px_var(--color-ink)] transition-[padding] duration-300 ease-spring hover:pr-3.5 sm:py-4"
+        title={isDragging ? "" : "Tarik untuk memindahkan tombol panduan"}
+        style={dragY !== null ? { top: dragY } : undefined}
+        className={`${positionClass} ${buttonClass} touch-none select-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
       >
         <LuCompass className="nudge" size={20} aria-hidden />
-        <span className="[writing-mode:vertical-rl] rotate-180 text-sm">
-          Panduan
-        </span>
+        {dockPosition === "side" && (
+          <span className="[writing-mode:vertical-rl] rotate-180 text-sm">
+            Panduan
+          </span>
+        )}
       </button>
 
       <dialog
@@ -106,6 +191,11 @@ export default function UsageGuide() {
               Mulai dari Beranda <LuArrowRight />
             </Link>
           </div>
+        </div>
+        <div className="border-t-[1.5px] border-ink bg-butter">
+          <p className="py-2.5 text-center text-xs leading-relaxed">
+            {USAGE_GUIDE}
+          </p>
         </div>
       </dialog>
     </>

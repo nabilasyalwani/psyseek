@@ -1,6 +1,9 @@
 export const DISCLAIMER =
   "Website ini merupakan edukasi awal, bukan pengganti bantuan profesional. Isinya tidak untuk mendiagnosis kondisi psikologis.";
 
+export const USAGE_GUIDE =
+  "Tombol Panduan dapat digeser ke bawah jika menghalangi bacaan";
+
 export const SITE_NAME = "PsySeek";
 
 export const TAGLINE = "A space to understand, a step toward seeking help.";
