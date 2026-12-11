@@ -78,10 +78,10 @@ export default function UsageGuide() {
 
   const positionClass =
     dragY !== null
-      ? "fixed left-0 z-40 -translate-y-1/2"
+      ? "fixed left-0 z-[60] -translate-y-1/2"
       : dockPosition === "side"
-        ? "fixed top-1/2 left-0 z-40 -translate-y-1/2"
-        : "fixed bottom-5 left-5 z-40";
+        ? "fixed top-1/2 left-0 z-[60] -translate-y-1/2"
+        : "fixed bottom-5 left-5 z-[60]";
   const buttonClass =
     dockPosition === "side"
       ? "flex flex-col items-center gap-2 rounded-r-2xl border-[1.5px] border-l-0 border-ink bg-amber-400 px-2 py-3 font-bold shadow-[1px_2px_0_1px_var(--color-ink)] transition-transform duration-300 sm:py-4"
