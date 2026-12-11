@@ -193,7 +193,7 @@ export default function UsageGuide() {
           </div>
         </div>
         <div className="border-t-[1.5px] border-ink bg-butter">
-          <p className="py-2.5 text-center text-xs leading-relaxed">
+          <p className="px-6 py-2.5 text-center text-[10px] leading-relaxed">
             {USAGE_GUIDE}
           </p>
         </div>
